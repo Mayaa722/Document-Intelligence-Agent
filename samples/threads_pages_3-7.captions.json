@@ -1,0 +1,4 @@
+{
+  "3": "Single and Multithreaded Processes. A single-threaded process has one thread. In a multithreaded process, the threads share the process's code, data, and files. Each thread has its own registers, program counter, and stack.",
+  "4": "Multithreaded Server Architecture. The client sends a request to the server. The server creates a thread to handle that request, then resumes listening for other clients."
+}
