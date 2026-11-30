@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+chroma_db/
+runs/
+.env

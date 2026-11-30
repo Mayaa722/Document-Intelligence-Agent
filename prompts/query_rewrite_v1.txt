@@ -1,0 +1,7 @@
+A search over a document found nothing relevant for this question.
+Rewrite it as a short search query using different words and likely key terms (synonyms, technical names).
+Reply with the query only.
+
+Question: $question
+
+Search query:
