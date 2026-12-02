@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Tesseract (OCR tests)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+
+      # Light packages only. The tests use FakeLLM and a fake retriever,
+      # so CI needs no Ollama, GPU, torch, chromadb or sentence-transformers.
+      - name: Install Python packages
+        run: >
+          pip install -r requirements-dev.txt
+          "pypdfium2>=5.0,<6" "pytesseract>=0.3.10" "Pillow>=10.1"
+          "numpy>=1.24" "reportlab>=4.0" "pypdf>=4.0"
+
+      # These files had lint warnings before CI existed. Remove a file from
+      # the list once it is cleaned up. Every other file is checked.
+      - name: Lint (ruff)
+        run: >
+          ruff check .
+          --extend-exclude pdf_processing.py,chunking.py,diagram_evidence.py,prepare_chunks.py,tests/test_chunking.py,tests/test_pdf_processing.py
+
+      - name: Tests (pytest)
+        run: pytest -q -rs tests
