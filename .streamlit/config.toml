@@ -1,0 +1,28 @@
+# Pastel look for the app.
+[theme]
+base = "light"
+primaryColor = "#7B68B5"
+backgroundColor = "#FDFBFF"
+secondaryBackgroundColor = "#F1ECFB"
+textColor = "#3A3454"
+borderColor = "#DDD3F2"
+baseRadius = "large"
+showWidgetBorder = true
+blueBackgroundColor = "#E3EEFB"
+blueTextColor = "#33557F"
+greenBackgroundColor = "#E0F4E9"
+greenTextColor = "#2C6149"
+yellowBackgroundColor = "#FFF3D6"
+yellowTextColor = "#755714"
+redBackgroundColor = "#FCE4EA"
+redTextColor = "#8C3550"
+
+[theme.sidebar]
+backgroundColor = "#F1ECFB"
+secondaryBackgroundColor = "#FDFBFF"
+
+[server]
+maxUploadSize = 100     # MB, same as upload.max_file_mb in config.yaml
+
+[client]
+toolbarMode = "viewer"  # hides the Deploy button
