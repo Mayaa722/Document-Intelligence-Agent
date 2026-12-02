@@ -28,7 +28,7 @@ jobs:
         run: >
           pip install -r requirements-dev.txt
           "pypdfium2>=5.0,<6" "pytesseract>=0.3.10" "Pillow>=10.1"
-          "numpy>=1.24" "reportlab>=4.0" "pypdf>=4.0"
+          "numpy>=1.24" "reportlab>=4.0" "pypdf>=4.0" "PyYAML==6.0.4"
 
       # These files had lint warnings before CI existed. Remove a file from
       # the list once it is cleaned up. Every other file is checked.
