@@ -12,6 +12,7 @@ from agent import AgentResult, Turn
 from config import AppConfig, index_settings, load_config
 
 DEMO, QWEN = "Demo (no AI)", "Qwen (Ollama)"
+AVATARS = {"user": ":material/person:", "assistant": ":material/auto_stories:"}
 
 
 @st.cache_resource(show_spinner="Loading the search model...")
@@ -98,7 +99,8 @@ def main() -> None:
         if st.button("Clear chat"):
             st.session_state.chat = []
 
-    st.title("Document Intelligence Agent")
+    st.title("📄 Document Intelligence Agent")
+    st.caption("Ask questions about your PDF and get answers with page citations.")
     if mode == DEMO:
         st.info("Demo mode: answers quote the closest text. They are not real AI answers.")
 
@@ -108,18 +110,18 @@ def main() -> None:
         return
 
     for question, result, _ in st.session_state.chat:
-        st.chat_message("user").text(question)
-        with st.chat_message("assistant"):
+        st.chat_message("user", avatar=AVATARS["user"]).text(question)
+        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             show_result(result)
 
     question = st.chat_input("Ask a question about the document")
     if question and question.strip():
-        st.chat_message("user").text(question)
+        st.chat_message("user", avatar=AVATARS["user"]).text(question)
         # Failed, not-found and other-mode answers would only confuse the follow-up rewrite.
         history = [Turn(q, r.answer) for q, r, m in st.session_state.chat
                    if m == mode and not r.errors and not r.not_found]
         llm = pipeline.demo_llm() if mode == DEMO else pipeline.ollama_llm(config)
-        with st.chat_message("assistant"):
+        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             with st.spinner("Searching the document..."):
                 result = pipeline.ask(question, document, get_retriever(str(config.chroma_dir)),
                                       llm, config, history)
