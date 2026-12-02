@@ -1,0 +1,82 @@
+[
+  {
+    "id": "threads_01",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which example of an app task checks written words for errors?",
+    "reference_answer": "Spell checking.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "Spell checking"
+    }
+  },
+  {
+    "id": "threads_02",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "In the single-threaded versus multithreaded diagram, what does each thread have of its own?",
+    "reference_answer": "Its own registers, program counter, and stack.",
+    "evidence": {
+      "pdf_page_index": 3,
+      "source_type": "diagram_caption",
+      "text": "Each thread has its own registers, program counter, and stack."
+    }
+  },
+  {
+    "id": "threads_03",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "After handing off a client's request to a new thread, what does the server do?",
+    "reference_answer": "It resumes listening for other clients.",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "diagram_caption",
+      "text": "resumes listening for other clients"
+    }
+  },
+  {
+    "id": "threads_04",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "Which benefit lets an app keep running when part of the process is blocked?",
+    "reference_answer": "Responsiveness.",
+    "evidence": {
+      "pdf_page_index": 5,
+      "source_type": "text_layer",
+      "text": "Responsiveness – may allow continued execution if part of process is blocked"
+    }
+  },
+  {
+    "id": "proposal_01",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "How many dimensions are in each embedding produced by the proposal's baseline model?",
+    "reference_answer": "384 dimensions.",
+    "evidence": {
+      "pdf_page_index": 2,
+      "source_type": "text_layer",
+      "text": "384-dimensional"
+    }
+  },
+  {
+    "id": "proposal_02",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "Which metric rewards putting the first relevant chunk higher in the results?",
+    "reference_answer": "Mean reciprocal rank (MRR).",
+    "evidence": {
+      "pdf_page_index": 4,
+      "source_type": "text_layer",
+      "text": "Mean reciprocal rank of the first relevant chunk"
+    }
+  },
+  {
+    "id": "threads_05",
+    "pdf": "samples/threads_pages_3-7.pdf",
+    "question": "What network port does the server in the diagram listen on?",
+    "reference_answer": null,
+    "evidence": null
+  },
+  {
+    "id": "proposal_03",
+    "pdf": "samples/proposal_pages_7-11.pdf",
+    "question": "What exact URL will users visit to access the deployed app?",
+    "reference_answer": null,
+    "evidence": null
+  }
+]

@@ -1,0 +1,74 @@
+# Document Intelligence Agent: runtime stack.
+# This file has the LLM part (Ollama + Qwen3-4B on the NVIDIA GPU).
+# The app (Streamlit), Prometheus and Grafana services get added here later.
+#
+#   docker compose up -d          # first start downloads the model (~2.5 GB) once
+#   docker compose logs -f ollama-pull
+#
+# Needs: Docker Desktop (WSL2) or Docker + NVIDIA Container Toolkit (Linux),
+# and an NVIDIA GPU with >= 4 GB free. Stop any Ollama running on the host
+# first, or both will compete for GPU memory.
+
+name: doc-agent
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.19          # pinned: same version the agent was tested with
+    restart: unless-stopped
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h              # keep Qwen loaded on the GPU (no reload delay in the demo)
+      OLLAMA_CONTEXT_LENGTH: "4096"       # 5 chunks x 200 tokens + prompt fits easily
+    volumes:
+      # Model weights survive restarts. Default: a Docker volume.
+      # To reuse models already downloaded on the host (no 2.5 GB re-download),
+      # set OLLAMA_MODELS_DIR in .env to the host's Ollama models folder.
+      - ${OLLAMA_MODELS_DIR:-ollama_models}:/root/.ollama/models
+    ports:
+      # Only for debugging from the host. Other containers use http://ollama:11434.
+      # 11435, not 11434, so it does not clash with an Ollama installed on the host.
+      - "127.0.0.1:${OLLAMA_PORT:-11435}:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 30
+
+  # One-shot job: pulls the pinned model into the volume, then exits.
+  # It does nothing if the model is already there. Retries on flaky networks.
+  ollama-pull:
+    image: ollama/ollama:0.40.19
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: ollama:11434
+      QWEN_MODEL: ${QWEN_MODEL:-qwen3:4b-instruct}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        for i in 1 2 3 4 5 6 7 8; do
+          ollama pull "$$QWEN_MODEL" && ollama list && exit 0
+          echo "pull failed (try $$i), retrying in 10s"; sleep 10
+        done
+        exit 1
+    restart: "no"
+
+  # app:                                   # (Nada) Streamlit app, for reference:
+  #   environment:
+  #     OLLAMA_URL: http://ollama:11434
+  #     QWEN_MODEL: ${QWEN_MODEL:-qwen3:4b-instruct}
+  #   depends_on:
+  #     ollama-pull:
+  #       condition: service_completed_successfully
+
+volumes:
+  ollama_models:

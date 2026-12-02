@@ -1,0 +1,10 @@
+Rewrite the user's last question so it can be understood on its own, without the conversation.
+Replace words like "it", "they", "that" with what they refer to.
+If it is already standalone, return it unchanged. Reply with the question only.
+
+Conversation:
+$history
+
+Last question: $question
+
+Standalone question:

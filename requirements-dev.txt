@@ -1,0 +1,7 @@
+# Test and lint tools. CI for the Qwen/agent part needs ONLY this file:
+# the tests use FakeLLM and a fake retriever, so no Ollama, torch or chromadb.
+#   pip install -r requirements-dev.txt
+#   ruff check llm.py agent.py prompts.py evaluate_answers.py tests
+#   pytest -q tests
+pytest==9.2.0
+ruff==0.17.6
