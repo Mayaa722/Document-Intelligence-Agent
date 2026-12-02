@@ -7,6 +7,8 @@ tokenizers==0.22.2
 chromadb==1.5.9
 sentence-transformers==5.7.0
 mlflow==3.18.0
+streamlit==1.68.0
+PyYAML==6.0.4
 
 # Tests only (the tests skip automatically if these are missing)
 reportlab>=4.0

@@ -1,0 +1,21 @@
+# App settings. Environment variables QWEN_MODEL, OLLAMA_URL and LLM_TIMEOUT_S
+# override the llm section (Docker uses them).
+# Chunk size and embedding model are set in prepare_chunks.py and retrieval.py.
+
+agent:
+  top_k: 5
+  threshold: 0.20
+  qa_prompt: qa_v2
+  history_turns: 5
+
+llm:
+  model: qwen3:4b-instruct
+  url: http://127.0.0.1:11434
+  timeout_s: 120          # raise this when running Qwen on a CPU
+
+storage:
+  chroma_dir: chroma_db   # relative to the project folder
+
+upload:
+  max_file_mb: 100
+  max_pages: 1000
