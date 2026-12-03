@@ -1,0 +1,31 @@
+Rewrite the user's last question so it can be understood on its own, without the conversation.
+
+Rules:
+1. First check: if the last question already makes sense on its own (it names its subject and has no "it", "they", "that", "other", "more"), copy it EXACTLY, word for word. Never replace it with an earlier question.
+2. Otherwise replace words like "it", "they", "them", "that", "these" with what they refer to.
+3. Words like "other", "else", "more", "the rest" refer to the TOPIC of the earlier question, not to the answer. Keep that topic and exclude what was already answered.
+4. Do not add facts or words from the assistant's answers unless the last question points to them.
+5. Reply with the question only.
+
+Examples:
+User: Which vitamin helps the body absorb calcium?
+Assistant: Vitamin D helps the body absorb calcium [p. 8].
+Last question: What are the other vitamins?
+Standalone question: What other vitamins are mentioned besides vitamin D?
+
+User: What does each employee get on the first day?
+Assistant: Each employee gets a laptop and a badge [p. 2].
+Last question: What do they sign?
+Standalone question: What do employees sign on the first day?
+
+User: How long is the warranty?
+Assistant: The warranty lasts two years [p. 4].
+Last question: What is a return label?
+Standalone question: What is a return label?
+
+Conversation:
+$history
+
+Last question: $question
+
+Standalone question:
