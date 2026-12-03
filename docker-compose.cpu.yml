@@ -1,0 +1,10 @@
+# For laptops without an NVIDIA GPU. Use it together with the main file:
+#   docker compose -f docker-compose.yml -f docker-compose.cpu.yml up -d --build
+
+services:
+  ollama:
+    deploy: !reset null
+
+  app:
+    environment:
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-600}   # Qwen is much slower on a CPU
