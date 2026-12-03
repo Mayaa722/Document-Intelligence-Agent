@@ -1,8 +1,9 @@
 # Document Intelligence Agent: runtime stack.
-# This file has the LLM part (Ollama + Qwen3-4B on the NVIDIA GPU).
-# The app (Streamlit), Prometheus and Grafana services get added here later.
+# This file has the LLM part (Ollama + Qwen3-4B on the NVIDIA GPU) and the Streamlit app.
+# Prometheus and Grafana services get added here later.
+# No NVIDIA GPU? See docker-compose.cpu.yml.
 #
-#   docker compose up -d          # first start downloads the model (~2.5 GB) once
+#   docker compose up -d --build  # first start downloads the model (~2.5 GB) once
 #   docker compose logs -f ollama-pull
 #
 # Needs: Docker Desktop (WSL2) or Docker + NVIDIA Container Toolkit (Linux),
@@ -62,13 +63,21 @@ services:
         exit 1
     restart: "no"
 
-  # app:                                   # (Nada) Streamlit app, for reference:
-  #   environment:
-  #     OLLAMA_URL: http://ollama:11434
-  #     QWEN_MODEL: ${QWEN_MODEL:-qwen3:4b-instruct}
-  #   depends_on:
-  #     ollama-pull:
-  #       condition: service_completed_successfully
+  # Streamlit app: http://localhost:8501
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      QWEN_MODEL: ${QWEN_MODEL:-qwen3:4b-instruct}
+    volumes:
+      - chroma_db:/app/chroma_db          # search index survives restarts
+    ports:
+      - "127.0.0.1:${APP_PORT:-8501}:8501"
+    depends_on:
+      ollama-pull:
+        condition: service_completed_successfully
 
 volumes:
   ollama_models:
+  chroma_db:

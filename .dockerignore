@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+.env
+**/__pycache__
+.pytest_cache
+.ruff_cache
+chroma_db
+mlruns
+runs
+*.db
+tests
+docs
