@@ -7,7 +7,7 @@ Retrieval comes from Manar's `retrieval.Retriever`, which is imported here, not 
 | File | What it does |
 |---|---|
 | `llm.py` | `OllamaLLM` (real model) and `FakeLLM` (tests/CI). Same `generate()` interface. Timeout, token counts, tokens/sec, errors by type. |
-| `prompts/` | Versioned prompts. `qa_v2` is the default answer prompt. `qa_v1` is kept for comparison. |
+| `prompts/` | Versioned prompts. Defaults: `qa_v2` (answer) and `followup_v2` (follow-up rewrite). The `v1` files are kept for comparison. |
 | `prompts.py` | Loads a prompt by name: `render_prompt("qa_v2", context=..., question=...)`. |
 | `agent.py` | `ChatAgent`: the chat agent (see below). |
 | `evaluate_answers.py` | Runs the agent on the question set and logs to MLflow. Also tunes the threshold. |
@@ -106,7 +106,7 @@ Error types: `llm_timeout`, `llm_unavailable` (Ollama not running), `llm_truncat
 | `LLM_TIMEOUT_S` | `120` | Per LLM call |
 | `LLM_REASONING_TOKENS` | `0` | Extra token budget, only needed for a "thinking" model |
 
-Agent settings are in `AgentConfig` (`agent.py`): `threshold=0.20`, `top_k=5`, `max_attempts=2`, `max_llm_calls=3`, `history_turns=5`, `qa_prompt="qa_v2"`.
+Agent settings are in `AgentConfig` (`agent.py`): `threshold=0.20`, `top_k=5`, `max_attempts=2`, `max_llm_calls=3`, `history_turns=5`, `qa_prompt="qa_v2"`, `followup_prompt="followup_v2"`.
 
 ## Tests (CI)
 
@@ -146,4 +146,5 @@ Logged metrics:
 
 - **Threshold 0.20:** above 0.25, answerable questions start getting "not found" (the "spell checking" question only scores 0.26). In this set, the unanswerable questions are caught by the prompt's NOT_FOUND rule, not by the threshold: one of them scores 0.45. So the threshold mainly skips the LLM call for clearly unrelated questions.
 - **`qa_v2`:** slide footers such as "4.4" made `qa_v1` cite page 4 instead of page 2. `qa_v2` tells the model to take page numbers only from the `[p. N]` labels.
+- **`followup_v2`:** `followup_v1` turned "What are the other benefits?" (after an answer about responsiveness) into "other benefits *of responsiveness*", which returned "not found". `followup_v2` keeps the topic of the earlier question, not words from the answer, and copies a question that is already complete word for word. On 6 follow-up cases with real Qwen, v2 rewrote all 6 correctly. v1 got the "other benefits" case wrong.
 - **Caveat:** 8 questions is very small. Re-tune when the bigger eval set is ready.

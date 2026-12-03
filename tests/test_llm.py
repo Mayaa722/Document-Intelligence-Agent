@@ -113,3 +113,10 @@ def test_ollama_adds_reasoning_allowance_and_detects_truncation(monkeypatch):
 def test_qa_v2_tells_model_to_ignore_numbers_in_text():
     text = render_prompt("qa_v2", context="[p. 2]\nSlide 4.4 Spell checking", question="Q?")
     assert "ONLY the number in its [p. N] label" in text and "NOT_FOUND" in text
+
+
+def test_followup_v2_keeps_the_question_topic():
+    text = render_prompt("followup_v2", history="User: Q1\nAssistant: A1", question="What else?")
+    assert "TOPIC of the earlier question, not to the answer" in text
+    assert "copy it EXACTLY" in text
+    assert text.rstrip().endswith("Last question: What else?\n\nStandalone question:")

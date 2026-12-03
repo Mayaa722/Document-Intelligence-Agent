@@ -48,7 +48,7 @@ class AgentConfig:
     max_llm_calls: int = 3           # each Qwen call is slow on a laptop
     history_turns: int = 5
     qa_prompt: str = "qa_v2"          # v2 fixes slide numbers read as pages (MLflow "pdf-answers")
-    followup_prompt: str = "followup_v1"
+    followup_prompt: str = "followup_v2"
     query_rewrite_prompt: str = "query_rewrite_v1"
     max_answer_tokens: int = 512
 
